@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.tmp
+.env
+# generated XML files (the XSD schemas in /exports ARE committed)
+exports/*.xml
