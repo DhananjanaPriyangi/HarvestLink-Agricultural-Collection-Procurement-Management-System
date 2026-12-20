@@ -1,0 +1,45 @@
+/* assets/css/app.css
+ * Layout for logged-in pages: top bar, sidebar, cards, tables (loaded by includes/header.php).
+ * Uses the colour variables from style.css.
+ */
+
+/* 7. App shell: top bar + sidebar + content (used by the role dashboards in later steps) */
+.topbar { position: sticky; top: 0; z-index: 20; height: 66px; background: var(--paper); border-bottom: 1px solid var(--line);
+          display: flex; align-items: center; gap: 12px; padding: 0 18px; }
+.who { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: .85rem; }
+.role-chip { background: var(--sage); color: var(--green); border-radius: 20px; padding: 3px 12px; font-size: .72rem; font-weight: 600; }
+.menu-toggle { display: none; background: none; border: 0; font-size: 1.6rem; color: var(--green); min-width: 44px; min-height: 44px; cursor: pointer; }
+.sidebar { position: fixed; top: 66px; bottom: 0; left: 0; width: 232px; background: linear-gradient(180deg, #0f4a2a, #0a3a20); padding: 18px 12px; overflow-y: auto; z-index: 15; }
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sidebar a { display: block; padding: 12px 14px; border-radius: 10px; color: #d6e8d0; text-decoration: none; font-size: .9rem; margin-bottom: 4px; }
+.sidebar a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.sidebar a.active { background: #2f8a4c; color: #fff; font-weight: 600; }
+.content { margin-left: 232px; padding: 28px 28px 80px; max-width: 1200px; }
+
+/* 8. Cards, lists, tables */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 22px 0; }
+.stat, .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: 0 2px 8px rgba(15,74,42,.05); }
+.stat small { color: var(--muted); font-size: .78rem; }
+.stat strong { display: block; font: 600 1.45rem var(--font); color: var(--green); margin-top: 6px; }
+.panel { margin-bottom: 16px; }
+.plain-list { list-style: none; padding: 0; margin: 0; } .plain-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.status { font-size: .72rem; border-radius: 20px; padding: 3px 10px; margin-left: 8px; background: #eee; }
+.status-collecting { background: #fdf0d5; color: #8a6a1f; } .status-completed { background: var(--ok-bg); color: #2b6a37; }
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.table th { text-align: left; color: #5d6b61; background: #f4f7f1; padding: 10px 10px; border-bottom: 2px solid var(--line); white-space: nowrap; font-weight: 600; }
+.table td { padding: 11px 10px; border-bottom: 1px solid #edf0e8; white-space: nowrap; }
+
+.two-col { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px; align-items: start; }
+
+@media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .menu-toggle { display: inline-block; }
+    .sidebar { transform: translateX(-100%); transition: transform .2s; width: 250px; }
+    .sidebar.open { transform: none; }
+    .content { margin-left: 0; padding: 20px 16px 80px; }
+    .who-name, .topbar .role-chip { display: none; }
+}
+
+/* No menu items yet: full-width content, no sidebar */
+.no-sidebar .content { margin-left: 0; }
