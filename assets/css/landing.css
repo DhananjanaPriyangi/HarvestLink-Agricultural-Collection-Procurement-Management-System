@@ -1,0 +1,38 @@
+/* assets/css/landing.css
+ * Public home page (index.php). Uses the colour variables from style.css.
+ */
+
+.landing { background: var(--cream); }
+.landing-top { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 10px 5vw; background: var(--paper); border-bottom: 1px solid var(--line); }
+.hero { position: relative; color: #fff; padding: 14vh 8vw 16vh max(8vw, calc((100vw - 1240px) / 2 + 8vw));
+    background:
+        radial-gradient(ellipse 60% 60% at 95% 0%, rgba(255,190,105,.30) 0%, rgba(255,190,105,0) 70%),
+        linear-gradient(100deg, rgba(6,38,20,.92) 0%, rgba(6,38,20,.72) 48%, rgba(6,38,20,.30) 100%),
+        url('../img/landing-hero.jpg') center / cover no-repeat;
+    background-color: #0b3a21; }
+.hero-inner { max-width: 640px; }
+.hero .eyebrow { color: #b6ec6a; display: flex; align-items: center; gap: 16px; letter-spacing: .16em; }
+.hero .eyebrow::after { content: ''; height: 1px; flex: 0 1 180px; background: linear-gradient(90deg, #8cc63f, rgba(140,198,63,0)); }
+.hero h1 { color: #fff; font-size: clamp(2.1rem, 4.6vw, 3.6rem); font-weight: 700; margin: 14px 0; letter-spacing: -.02em; }
+.hero h1 em { font-style: italic; color: #b6ec6a; font-weight: 600; }
+.hero p.lead { max-width: 34em; color: #e6f0e3; margin: 0 0 28px; line-height: 1.7; }
+.section { padding: 56px 8vw 8px; max-width: 1240px; margin: 0 auto; }
+.section h2 { font-size: 1.6rem; }
+.section .sub { color: var(--muted); margin: 4px 0 20px; }
+.crop-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; }
+.crop-list li { background: #fff; border: 1px solid var(--line); border-radius: 30px; padding: 10px 20px; font-weight: 500; box-shadow: 0 2px 8px rgba(15,74,42,.05); }
+.role-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+.role-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: 0 2px 8px rgba(15,74,42,.05); }
+.role-card .ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--sage); color: var(--green); margin-bottom: 12px; }
+.role-card .ico svg { width: 24px; height: 24px; }
+.role-card h3 { font-size: 1.05rem; margin: 0 0 6px; }
+.role-card p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.landing-foot { text-align: center; padding: 40px 24px 28px; color: var(--muted); font-size: .8rem; }
+
+@media (max-width: 900px) {
+    .role-cards { grid-template-columns: 1fr; }
+    .hero { padding: 9vh 6vw 10vh; }
+    .hero .eyebrow { font-size: .64rem; letter-spacing: .1em; }
+    .hero .eyebrow::after { display: none; }
+    .section { padding: 40px 6vw 4px; }
+}
