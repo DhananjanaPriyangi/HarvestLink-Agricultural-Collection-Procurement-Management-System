@@ -1,0 +1,34 @@
+/* assets/css/farmers.css - the Farmers page (accountant). Colours come from dark.css. */
+.panel + .panel { margin-top: 18px; }
+.panel-count { margin-left: 10px; font-size: .8rem; font-weight: 400; color: var(--dim); }
+
+.filter-bar { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 12px; align-items: end; margin-bottom: 14px; }
+.filter-bar .field { margin: 0; }
+.filter-buttons { display: flex; gap: 8px; padding-bottom: 2px; }
+
+.nowrap { white-space: nowrap; }
+.cell-sub { display: block; color: var(--dim); font-size: .78rem; }
+.empty-note { margin: 12px 0 0; }
+.empty-note[hidden] { display: none; }
+
+.form-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.form-cols fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.form-cols legend { padding: 0; margin: 0 0 10px; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--lime); }
+.form-cols input[readonly] { opacity: .65; cursor: not-allowed; }
+.pw-row { display: flex; gap: 8px; align-items: center; }
+.pw-row input { flex: 1; min-width: 0; }
+.form-actions { display: flex; gap: 10px; margin-top: 8px; }
+
+@media (max-width: 900px) {
+    .filter-bar { grid-template-columns: 1fr 1fr; }
+    .filter-bar .field:first-child { grid-column: 1 / -1; }
+    .filter-buttons { grid-column: 1 / -1; }
+    .form-cols { grid-template-columns: 1fr; gap: 18px; }
+}
+
+/* Edit and Archive side by side (same rule as the Products table) */
+.row-actions { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
+.inline-form { display: inline; margin: 0; }
+.app .table .is-archived td, .app .table .is-archived td strong { color: var(--dim); }
+.status-active { background: rgba(166,217,79,.15); color: var(--lime); }
+.status-archived { background: rgba(255,255,255,.08); color: var(--dim); }

@@ -1,0 +1,46 @@
+<?php
+/**
+ * includes/lang/en_dashboards.php
+ * Interface text for the three role dashboards.
+ * Merged automatically by includes/lang/en.php.
+ */
+return [
+    'dash.date'          => 'Date',
+    'dash.crop'          => 'Crop',
+    'dash.net_kg'        => 'Net kg',
+    'dash.rate'          => 'Rate',
+    'dash.value'         => 'Value',
+    'dash.farmer'        => 'Farmer',
+    'dash.route'         => 'Route',
+    'dash.none_yet'      => 'Nothing recorded yet.',
+    'status.not_started' => 'Not started',
+    'status.collecting'  => 'Collecting',
+    'status.completed'   => 'Completed',
+    'farmer.title'       => 'My overview',
+    'farmer.hello'       => 'Good day, %s.',
+    'farmer.intro'       => 'Here is your harvest this month.',
+    'farmer.unlinked'    => 'Your account is not linked to a farmer record yet. Please contact the factory accountant.',
+    'farmer.stat_kg'     => 'Net weight this month',
+    'farmer.stat_value'  => 'Collection value this month',
+    'farmer.stat_adv'    => 'Total advances given',
+    'farmer.recent'      => 'Recent collections',
+    'agent.title'        => 'Agent overview',
+    'agent.hello'        => 'Ready for the field, %s?',
+    'agent.intro'        => "Your route and today's progress.",
+    'agent.stat_batches' => 'Batches today',
+    'agent.stat_kg'      => 'Net weight today',
+    'agent.stat_farmers' => 'Farmers on my route',
+    'agent.my_route'     => 'My route',
+    'agent.no_route'     => 'No route has been assigned to you yet. Ask the accountant.',
+    'agent.today'        => "Today's batches",
+    'acct.title'         => 'Accountant overview',
+    'acct.hello'         => 'Good day, %s.',
+    'acct.intro'         => "A clear view of this month's collections and grower accounts.",
+    'acct.stat_farmers'  => 'Active farmers',
+    'acct.stat_routes'   => 'Active routes',
+    'acct.stat_kg'       => 'Net weight this month',
+    'acct.stat_value'    => 'Collection value this month',
+    'acct.stat_adv'      => 'Advances given this month',
+    'acct.recent'        => 'Latest collections',
+    'acct.routes'        => 'Route status',
+];

@@ -1,0 +1,26 @@
+/* assets/css/advances.css - the Advances page (accountant). Colours come from dark.css. */
+.panel + .panel { margin-top: 18px; }
+.panel-count { margin-left: 10px; font-size: .8rem; font-weight: 400; color: var(--dim); }
+.search-field { max-width: 360px; margin-bottom: 12px; }
+.nowrap { white-space: nowrap; }
+.table .num { text-align: right; }
+.table td.wrap { white-space: normal; min-width: 160px; }
+.owed { color: #f0cd7e; }
+.empty-note { margin: 12px 0 0; }
+.empty-note[hidden], .table tbody tr[hidden] { display: none; }
+.is-archived td, .is-archived td strong { color: var(--dim); }
+.is-selected td { background: rgba(166,217,79,.08); }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+.form-grid .wide { grid-column: 1 / -1; }
+.field-hint { display: block; margin-top: 4px; font-size: .8rem; color: var(--dim); }
+.form-actions { margin-top: 12px; }
+
+.choice-row { border: 0; padding: 0; margin: 0; }
+.choice-row legend { padding: 0; margin-bottom: 6px; color: var(--soft); font-size: .9rem; }
+.choice-row label.choice { display: inline-flex; flex-direction: row; width: auto; margin-bottom: 0; align-items: center; gap: 8px; margin-right: 12px; padding: 10px 16px; border-radius: 12px;
+    border: 1px solid var(--edge); background: rgba(255,255,255,.04); cursor: pointer; color: var(--text); }
+.choice-row label.choice:has(input:checked) { border-color: var(--lime); background: rgba(166,217,79,.1); }
+.choice input[type="radio"] { accent-color: var(--lime); width: 18px; height: 18px; min-width: 18px; padding: 0; margin: 0; flex: none; box-shadow: none; }
+
+@media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } }
