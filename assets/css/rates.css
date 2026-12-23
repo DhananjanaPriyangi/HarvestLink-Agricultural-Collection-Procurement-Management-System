@@ -1,0 +1,61 @@
+/* assets/css/rates.css
+ * Dark colours come from dark.css.
+ * Products and rates: rate cards (the ticker), the product table and its forms.
+ * Loaded by pages/farmer/rates.php and pages/accountant/products.php through $pageStyles.
+ */
+.page-title { margin: 0 0 4px; font-size: 1.6rem; color: #fff; }
+.page-intro { margin: 0 0 22px; color: var(--soft); }
+.panel-title { margin: 0 0 14px; font-size: 1.05rem; color: #fff; }
+.muted { color: var(--dim); } .small { font-size: .8rem; } .center { text-align: center; }
+
+/* Rate cards */
+.rate-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.rate-card { background: var(--glass); border: 1px solid var(--edge); border-radius: var(--r); padding: 16px 18px; }
+.panel .rate-card { background: rgba(255,255,255,.04); }
+.rate-name { margin: 0 0 6px; font-size: .9rem; font-weight: 500; color: var(--soft); }
+.rate-value { white-space: nowrap; margin: 0; font: 600 1.35rem var(--font); color: #fff; }
+.rate-value small { display: block; font-size: .75rem; font-weight: 400; color: var(--dim); }
+.rate-value.none { font-size: 1rem; font-weight: 500; color: var(--dim); }
+.rate-change { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: .78rem; }
+.rate-change .arrow { width: 12px; height: 12px; flex: none; fill: currentColor; }
+.rate-change.up { color: var(--lime); }
+.rate-change.down { color: var(--bad); }
+.rate-change.same { color: var(--dim); }
+.rate-updated { margin: 12px 0 0; font-size: .8rem; color: var(--dim); }
+.rate-updated.is-error { color: var(--bad); }
+
+/* Product table and forms */
+.app .table .is-archived td, .app .table .is-archived td strong { color: var(--dim); }
+.status-active { background: rgba(166,217,79,.15); color: var(--lime); }
+.status-archived { background: rgba(255,255,255,.08); color: var(--dim); }
+.row-actions { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
+.inline-form { display: inline; margin: 0; }
+.field-hint { display: block; margin-top: 4px; font-size: .8rem; color: var(--dim); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.form-row > section { min-width: 0; }
+.form-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+@media (max-width: 900px) {
+    .form-row { grid-template-columns: 1fr; }
+    .form-pair { grid-template-columns: 1fr; gap: 0; }
+    .rate-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .rate-value { font-size: 1.1rem; }
+}
+
+/* ---- Crop photo on each rate card ---- */
+.rate-card.has-photo { position: relative; padding: 0; overflow: hidden; min-height: 190px; display: flex; align-items: flex-end; }
+.rate-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rate-card.has-photo::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(5,16,10,0) 25%, rgba(5,16,10,.88) 100%); }
+.rate-card.has-photo .rate-body { position: relative; z-index: 1; padding: 14px 16px; width: 100%; }
+.rate-card.has-photo .rate-name { color: #fff; font-size: 1rem; font-weight: 600; }
+
+/* ---- Small round photo beside the crop name in the Products table ---- */
+.crop-cell { display: inline-flex; align-items: center; gap: 10px; }
+.thumb { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--edge); flex: none; }
+
+@media (max-width: 700px) {
+    .rate-card.has-photo { min-height: 150px; }
+}
+.rate-card.has-photo .rate-value small { color: #d5e3d7; }
+.rate-card.has-photo .rate-body { text-shadow: 0 1px 6px rgba(0,0,0,.6); }

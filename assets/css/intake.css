@@ -1,0 +1,58 @@
+/* assets/css/intake.css - New Intake and Today's Batches (agent). Colours come from dark.css. */
+.panel-count { margin-left: 10px; font-size: .8rem; font-weight: 400; color: var(--dim); }
+.cell-sub { display: block; color: var(--dim); font-size: .78rem; }
+.form-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.field-hint { display: block; margin-top: 4px; font-size: .8rem; color: var(--dim); }
+.form-actions { display: flex; gap: 10px; margin-top: 12px; }
+
+/* Step bar (shown by JavaScript) */
+.steps { display: none; list-style: none; margin: 0 0 16px; padding: 0; gap: 8px; }
+.js-steps > .steps { display: flex; }
+.steps li { flex: 1; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--edge);
+    background: var(--glass); color: var(--dim); font-size: .85rem; font-weight: 500; }
+.steps li span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--glass-2); font-size: .75rem; }
+.steps li.is-current { color: #fff; border-color: var(--lime); }
+.steps li.is-current span { background: var(--lime); color: var(--on-lime); }
+.steps li.is-done span { background: rgba(166,217,79,.25); color: var(--lime); }
+.step[hidden], .farmer-option[hidden] { display: none; }
+
+/* Step 1: farmer list */
+.farmer-list { display: grid; gap: 8px; max-height: 360px; overflow-y: auto; }
+.farmer-option { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--edge);
+    background: rgba(255,255,255,.04); cursor: pointer; }
+.farmer-option:hover { border-color: rgba(166,217,79,.5); }
+.farmer-option:has(input:checked) { border-color: var(--lime); background: rgba(166,217,79,.1); }
+.farmer-option input { accent-color: var(--lime); width: 18px; height: 18px; flex: none; }
+.farmer-option strong { display: block; color: #fff; }
+.farmer-option small { color: var(--dim); }
+
+/* Step 2: fresh or dried */
+.choice-row { border: 0; padding: 0; margin: 0 0 14px; }
+.choice-row legend { padding: 0; margin-bottom: 6px; color: var(--soft); font-size: .9rem; }
+.choice-row label.choice { display: inline-flex; flex-direction: row; width: auto; margin-bottom: 0; align-items: center; gap: 8px; margin-right: 18px; padding: 10px 16px; border-radius: 12px;
+    border: 1px solid var(--edge); background: rgba(255,255,255,.04); cursor: pointer; color: var(--text); }
+.choice-row label.choice:has(input:checked) { border-color: var(--lime); background: rgba(166,217,79,.1); }
+.choice input[type="radio"] { accent-color: var(--lime); width: 18px; height: 18px; min-width: 18px; padding: 0; margin: 0; flex: none; box-shadow: none; }
+
+/* Step 3: live result */
+.calc-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 6px 0 10px; }
+.calc-box > div { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--edge); background: rgba(255,255,255,.04); }
+.calc-box small { display: block; color: var(--dim); font-size: .78rem; }
+.calc-box strong { display: block; margin-top: 4px; font: 600 1.25rem var(--font); color: #fff; }
+.calc-box > div:last-child strong { color: var(--lime); }
+
+/* Step 4: review */
+.review { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0 0 10px; }
+.review dt { color: var(--dim); }
+.review dd { margin: 0; color: #fff; }
+.review dd.big { font: 600 1.2rem var(--font); color: var(--lime); }
+
+.step-actions { display: flex; gap: 10px; margin-top: 4px; }
+.step-actions [hidden] { display: none; }
+
+@media (max-width: 700px) {
+    .form-pair { grid-template-columns: 1fr; }
+    .calc-box { grid-template-columns: 1fr; }
+    .steps li { flex-direction: column; gap: 4px; padding: 8px 4px; font-size: .72rem; text-align: center; }
+    .js-steps .steps { gap: 4px; }
+}
