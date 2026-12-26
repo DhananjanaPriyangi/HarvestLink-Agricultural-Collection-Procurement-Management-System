@@ -1,0 +1,53 @@
+/* assets/css/dark.css
+ * The dark green look shared by the landing page and every logged-in page
+ * (body.landing and body.app). The login page does not load this file.
+ * Colours, buttons, forms and alerts live here; layout lives in app.css and landing.css.
+ */
+.landing, .app {
+    --bg: #07120c;
+    --glass: rgba(255,255,255,.05);
+    --glass-2: rgba(255,255,255,.09);
+    --edge: rgba(255,255,255,.11);
+    --text: #e9f2e7;
+    --soft: #b9cbbc;
+    --dim: #8da593;
+    --lime: #a6d94f;
+    --lime-2: #bfe872;
+    --on-lime: #0a1a10;
+    --bad: #ff9b9b;
+    --r: 16px;
+    background:
+        radial-gradient(900px 520px at 85% -8%, rgba(166,217,79,.11), transparent 62%),
+        radial-gradient(760px 520px at -6% 108%, rgba(47,138,76,.18), transparent 60%),
+        var(--bg);
+    background-attachment: fixed;
+    color: var(--text);
+    color-scheme: dark;
+}
+.landing h1, .landing h2, .landing h3, .app h1, .app h2, .app h3 { color: #fff; }
+.landing a, .app a { color: var(--lime); }
+.landing code, .app code { background: rgba(255,255,255,.08); color: var(--lime-2); }
+.landing .muted, .app .muted { color: var(--dim); }
+.landing :focus-visible, .app :focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+.landing .skip-link:focus, .app .skip-link:focus { background: var(--lime); color: var(--on-lime); }
+
+/* Buttons: lime for the main action, frosted glass for the quiet one */
+.landing .btn, .app .btn { background: var(--lime); color: var(--on-lime); font-weight: 600; }
+.landing .btn:hover, .app .btn:hover { background: var(--lime-2); }
+.landing .btn-light, .app .btn-light { background: var(--glass-2); color: var(--text); border: 1px solid var(--edge); }
+.landing .btn-light:hover, .app .btn-light:hover { background: rgba(255,255,255,.16); }
+
+/* Forms */
+.app .field label { color: var(--soft); }
+.app .field input, .app .field select, .app .field textarea {
+    background: rgba(255,255,255,.06); border: 1px solid var(--edge); color: var(--text); }
+.app .field input::placeholder { color: var(--dim); }
+.app .field select option { background: #0c1c13; color: #fff; }
+.app .field input:focus, .app .field select:focus { border-color: var(--lime); outline: none; box-shadow: 0 0 0 3px rgba(166,217,79,.22); }
+.app .field input[aria-invalid="true"], .app .field select[aria-invalid="true"] { border-color: var(--bad); }
+.app .field-error { color: var(--bad); }
+.app .field-hint { color: var(--dim); }
+
+/* Alerts */
+.app .alert-error { background: rgba(255,120,120,.12); color: #ffbcbc; border: 1px solid rgba(255,120,120,.28); }
+.app .alert-info, .app .alert-success { background: rgba(166,217,79,.12); color: #dff2bc; border: 1px solid rgba(166,217,79,.26); }
