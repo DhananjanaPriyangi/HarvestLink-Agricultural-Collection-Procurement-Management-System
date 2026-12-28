@@ -1,41 +1,44 @@
 /* assets/css/app.css
  * Layout for logged-in pages: top bar, sidebar, cards, tables (loaded by includes/header.php).
- * Uses the colour variables from style.css.
+ * Colours come from dark.css, which is loaded just before this file.
  */
 
-/* 7. App shell: top bar + sidebar + content (used by the role dashboards in later steps) */
-.topbar { position: sticky; top: 0; z-index: 20; height: 66px; background: var(--paper); border-bottom: 1px solid var(--line);
-          display: flex; align-items: center; gap: 12px; padding: 0 18px; }
-.who { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: .85rem; }
-.role-chip { background: var(--sage); color: var(--green); border-radius: 20px; padding: 3px 12px; font-size: .72rem; font-weight: 600; }
-.menu-toggle { display: none; background: none; border: 0; font-size: 1.6rem; color: var(--green); min-width: 44px; min-height: 44px; cursor: pointer; }
-.sidebar { position: fixed; top: 66px; bottom: 0; left: 0; width: 232px; background: linear-gradient(180deg, #0f4a2a, #0a3a20); padding: 18px 12px; overflow-y: auto; z-index: 15; }
+/* App shell: top bar + sidebar + content */
+.topbar { position: sticky; top: 0; z-index: 20; height: 66px; display: flex; align-items: center; gap: 12px; padding: 0 18px;
+          background: rgba(7,18,12,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--edge); }
+.who { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: .85rem; color: var(--soft); }
+.role-chip { background: rgba(166,217,79,.14); color: var(--lime); border: 1px solid rgba(166,217,79,.28); border-radius: 20px; padding: 3px 12px; font-size: .72rem; font-weight: 600; }
+.menu-toggle { display: none; background: none; border: 0; font-size: 1.6rem; color: #fff; min-width: 44px; min-height: 44px; cursor: pointer; }
+.sidebar { position: fixed; top: 66px; bottom: 0; left: 0; width: 232px; padding: 18px 12px; overflow-y: auto; z-index: 15;
+           background: rgba(8,20,13,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-right: 1px solid var(--edge); }
 .sidebar ul { list-style: none; margin: 0; padding: 0; }
-.sidebar a { display: block; padding: 12px 14px; border-radius: 10px; color: #d6e8d0; text-decoration: none; font-size: .9rem; margin-bottom: 4px; }
-.sidebar a:hover { background: rgba(255,255,255,.12); color: #fff; }
-.sidebar a.active { background: #2f8a4c; color: #fff; font-weight: 600; }
-.content { margin-left: 232px; padding: 28px 28px 80px; max-width: 1200px; }
+.sidebar a { display: block; padding: 12px 14px; border-radius: 12px; color: var(--soft); text-decoration: none; font-size: .9rem; margin-bottom: 4px; }
+.sidebar a:hover { background: var(--glass-2); color: #fff; }
+.sidebar a.active { background: rgba(166,217,79,.15); color: var(--lime); font-weight: 600; box-shadow: inset 3px 0 0 var(--lime); }
+.content { margin-left: 232px; padding: 28px 28px 80px; max-width: 1240px; }
 
-/* 8. Cards, lists, tables */
+/* Cards, lists, tables */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 22px 0; }
-.stat, .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: 0 2px 8px rgba(15,74,42,.05); }
-.stat small { color: var(--muted); font-size: .78rem; }
-.stat strong { display: block; font: 600 1.45rem var(--font); color: var(--green); margin-top: 6px; }
+.stat, .panel { background: var(--glass); border: 1px solid var(--edge); border-radius: var(--r); padding: 20px;
+                backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.stat small { color: var(--dim); font-size: .78rem; }
+.stat strong { display: block; font: 600 1.45rem var(--font); color: #fff; margin-top: 6px; }
 .panel { margin-bottom: 16px; }
-.plain-list { list-style: none; padding: 0; margin: 0; } .plain-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
-.status { font-size: .72rem; border-radius: 20px; padding: 3px 10px; margin-left: 8px; background: #eee; }
-.status-collecting { background: #fdf0d5; color: #8a6a1f; } .status-completed { background: var(--ok-bg); color: #2b6a37; }
+.plain-list { list-style: none; padding: 0; margin: 0; } .plain-list li { padding: 10px 0; border-bottom: 1px solid var(--edge); }
+.status { font-size: .72rem; border-radius: 20px; padding: 3px 10px; margin-left: 8px; background: var(--glass-2); color: var(--soft); }
+.status-collecting { background: rgba(226,178,79,.16); color: #f0cd7e; } .status-completed { background: rgba(166,217,79,.15); color: var(--lime); }
 .table-wrap { overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; font-size: .88rem; }
-.table th { text-align: left; color: #5d6b61; background: #f4f7f1; padding: 10px 10px; border-bottom: 2px solid var(--line); white-space: nowrap; font-weight: 600; }
-.table td { padding: 11px 10px; border-bottom: 1px solid #edf0e8; white-space: nowrap; }
+.table th { text-align: left; color: var(--dim); background: rgba(255,255,255,.04); padding: 10px 10px; border-bottom: 1px solid var(--edge); white-space: nowrap; font-weight: 600; }
+.table td { padding: 11px 10px; border-bottom: 1px solid rgba(255,255,255,.06); white-space: nowrap; color: var(--text); }
+.table td strong { color: #fff; }
 
 .two-col { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px; align-items: start; }
 
 @media (max-width: 900px) {
     .two-col { grid-template-columns: 1fr; }
     .menu-toggle { display: inline-block; }
-    .sidebar { transform: translateX(-100%); transition: transform .2s; width: 250px; }
+    .sidebar { transform: translateX(-100%); transition: transform .2s; width: 250px; background: rgba(8,20,13,.97); }
     .sidebar.open { transform: none; }
     .content { margin-left: 0; padding: 20px 16px 80px; }
     .who-name, .topbar .role-chip { display: none; }
@@ -43,3 +46,19 @@
 
 /* No menu items yet: full-width content, no sidebar */
 .no-sidebar .content { margin-left: 0; }
+
+/* ---- Welcome banner (top of every role page) ---- */
+.welcome { position: relative; overflow: hidden; border-radius: var(--r); border: 1px solid var(--edge);
+    margin: 0 0 22px; min-height: 160px; display: flex; align-items: center; background: #0b1c12; }
+.welcome-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.welcome::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(5,16,10,.92) 0%, rgba(5,16,10,.7) 45%, rgba(5,16,10,.2) 100%); }
+.welcome-text { position: relative; z-index: 1; padding: 26px 30px; max-width: 560px; }
+.welcome-hi { margin: 0; font-size: .95rem; color: var(--soft); }
+.welcome-role { margin: 2px 0 8px; font-size: 1.9rem; line-height: 1.15; font-weight: 700; color: var(--lime); }
+.welcome-sub { margin: 0; color: var(--text); font-size: .98rem; }
+@media (max-width: 700px) {
+    .welcome { min-height: 140px; }
+    .welcome-text { padding: 20px; }
+    .welcome-role { font-size: 1.5rem; }
+}
