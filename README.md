@@ -78,3 +78,6 @@ Press **Sign in** and use a demo account. The password for all of them is `Leaf@
 **Getting the latest changes later:** run `git checkout main` then `git pull` in the `harvestlink` folder, then press Ctrl+F5 in the browser.
 
 The demo data is fake. No real personal or financial information is stored in this repository.
+
+Wireframe:
+https://www.figma.com/design/MMcTUoNLsiH158V6JwS2Oi/HarvestLink?node-id=0-1&t=CtT7vpTYFkWBykav-1
