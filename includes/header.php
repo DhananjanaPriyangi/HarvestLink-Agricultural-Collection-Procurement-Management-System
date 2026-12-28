@@ -3,6 +3,7 @@
  * includes/header.php
  * Top of every logged-in page. Before including it, set:
  *   $pageTitle = 'Overview';   $activeNav = 'dashboard';
+ *   Optional: $pageStyles = ['/assets/css/rates.css'];  (page-specific CSS, like $pageScripts in footer.php)
  * The page must already have called require_role(...).
  */
 require_once __DIR__ . '/auth.php';
@@ -21,7 +22,11 @@ $flash     = flash_get();
     <title><?= e($pageTitle) ?> | <?= e(APP_NAME) ?></title>
     <link rel="icon" type="image/png" href="<?= e(url('/assets/img/favicon.png')) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/style.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('/assets/css/dark.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/app.css')) ?>">
+<?php foreach (($pageStyles ?? []) as $href): ?>
+    <link rel="stylesheet" href="<?= e(url($href)) ?>">
+<?php endforeach; ?>
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 </head>
 <?php $menuItems = menu_for($user['role']); ?>
