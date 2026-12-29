@@ -28,7 +28,8 @@ if (isset($_SESSION['user'])) {
         $_SESSION = [];
         session_regenerate_id(true);
         $_SESSION['flash'] = ['type' => 'info', 'message' => t('login.expired')];
-    } else {
+    } elseif (!defined('BACKGROUND_POLL')) {
+        // Timer-driven AJAX endpoints define BACKGROUND_POLL so they do not keep the session alive.
         $_SESSION['last_activity'] = time();
     }
 }
