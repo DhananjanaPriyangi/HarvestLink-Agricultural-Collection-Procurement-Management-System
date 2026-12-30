@@ -13,7 +13,7 @@ function menu_for(string $role): array
         'farmer' => [
             ['key' => 'dashboard', 'label' => 'Overview',        'href' => '/pages/farmer/dashboard.php', 'ready' => false, 'week' => 1],
             ['key' => 'passbook',  'label' => 'My Passbook',     'href' => '/pages/farmer/passbook.php',  'ready' => false, 'week' => 2],
-            ['key' => 'rates',     'label' => "Today's Rates",   'href' => '/pages/farmer/rates.php',     'ready' => false, 'week' => 2],
+            ['key' => 'rates',     'label' => "Today's Rates",   'href' => '/pages/farmer/rates.php',     'ready' => true,  'week' => 2],
             ['key' => 'video',     'label' => 'Harvest Guide',   'href' => '/pages/video.php',            'ready' => false, 'week' => 4],
         ],
         'agent' => [
@@ -25,8 +25,8 @@ function menu_for(string $role): array
         ],
         'accountant' => [
             ['key' => 'dashboard', 'label' => 'Overview',        'href' => '/pages/accountant/dashboard.php', 'ready' => false, 'week' => 1],
-            ['key' => 'farmers',   'label' => 'Farmers',         'href' => '/pages/accountant/farmers.php',   'ready' => false, 'week' => 2],
-            ['key' => 'products',  'label' => 'Products & Rates','href' => '/pages/accountant/products.php', 'ready' => false, 'week' => 2],
+            ['key' => 'farmers',   'label' => 'Farmers',         'href' => '/pages/accountant/farmers.php',   'ready' => true , 'week' => 2],
+            ['key' => 'products',  'label' => 'Products & Rates','href' => '/pages/accountant/products.php', 'ready' => true,  'week' => 2],
             ['key' => 'routes',    'label' => 'Routes & Map',    'href' => '/pages/accountant/routes.php',    'ready' => false, 'week' => 2],
             ['key' => 'advances',  'label' => 'Advances',        'href' => '/pages/accountant/advances.php',  'ready' => false, 'week' => 3],
             ['key' => 'payouts',   'label' => 'Monthly Payout',  'href' => '/pages/accountant/payouts.php',   'ready' => false, 'week' => 4],
