@@ -28,7 +28,7 @@ function menu_for(string $role): array
             ['key' => 'farmers',   'label' => 'Farmers',         'href' => '/pages/accountant/farmers.php',   'ready' => true , 'week' => 2],
             ['key' => 'products',  'label' => 'Products & Rates','href' => '/pages/accountant/products.php', 'ready' => true,  'week' => 2],
             ['key' => 'routes',    'label' => 'Routes & Map',    'href' => '/pages/accountant/routes.php',    'ready' => false, 'week' => 2],
-            ['key' => 'advances',  'label' => 'Advances',        'href' => '/pages/accountant/advances.php',  'ready' => false, 'week' => 3],
+            ['key' => 'advances',  'label' => 'Advances',        'href' => '/pages/accountant/advances.php',  'ready' => true , 'week' => 3],
             ['key' => 'payouts',   'label' => 'Monthly Payout',  'href' => '/pages/accountant/payouts.php',   'ready' => false, 'week' => 4],
             ['key' => 'exports',   'label' => 'XML Exports',     'href' => '/pages/accountant/exports.php',   'ready' => false, 'week' => 4],
         ],
