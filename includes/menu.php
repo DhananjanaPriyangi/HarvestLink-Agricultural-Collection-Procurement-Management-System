@@ -18,8 +18,8 @@ function menu_for(string $role): array
         ],
         'agent' => [
             ['key' => 'dashboard', 'label' => 'Overview',        'href' => '/pages/agent/dashboard.php',  'ready' => false, 'week' => 1],
-            ['key' => 'intake',    'label' => 'New Intake',      'href' => '/pages/agent/intake.php',     'ready' => false, 'week' => 3],
-            ['key' => 'batches',   'label' => "Today's Batches", 'href' => '/pages/agent/batches.php',    'ready' => false, 'week' => 3],
+            ['key' => 'intake',    'label' => 'New Intake',      'href' => '/pages/agent/intake.php',     'ready' => true , 'week' => 3],
+            ['key' => 'batches',   'label' => "Today's Batches", 'href' => '/pages/agent/batches.php',    'ready' => true , 'week' => 3],
             ['key' => 'route',     'label' => 'My Route',        'href' => '/pages/agent/route.php',      'ready' => false, 'week' => 3],
             ['key' => 'video',     'label' => 'Harvest Guide',   'href' => '/pages/video.php',            'ready' => false, 'week' => 4],
         ],
