@@ -1,0 +1,34 @@
+/* assets/css/payouts.css - the Monthly Payout page (accountant). Colours come from dark.css. */
+.panel + .panel { margin-top: 18px; }
+.panel-count { margin-left: 10px; font-size: .8rem; font-weight: 400; color: var(--dim); }
+.nowrap { white-space: nowrap; }
+.table .num { text-align: right; }
+.table tfoot td { padding: 12px 10px; border-top: 1px solid var(--edge); }
+.is-selected td { background: rgba(166,217,79,.08); }
+.small-note { margin: 6px 0 0; font-size: .82rem; }
+
+.month-form { display: flex; align-items: flex-end; gap: 10px; margin: 6px 0 14px; max-width: 420px; }
+.month-form .field { flex: 1; margin: 0; }
+
+.sum-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 14px 0; }
+.sum-grid .stat { padding: 14px 16px; }
+.sum-grid .stat strong { font-size: 1.15rem; word-break: break-word; }
+.sum-grid .stat-pay { border-color: rgba(166,217,79,.4); }
+.sum-grid .stat-pay strong { color: var(--lime); }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; }
+.inline-form { display: inline; margin: 0; }
+.toolbar .btn[disabled] { opacity: .45; cursor: not-allowed; }
+.toolbar a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+
+.status-draft { background: rgba(226,178,79,.16); color: #f0cd7e; }
+.status-approved { background: rgba(120,180,255,.15); color: #a9cdff; }
+.status-finalized { background: rgba(166,217,79,.15); color: var(--lime); }
+.status-none { background: rgba(255,255,255,.08); color: var(--dim); }
+.status-warn { background: rgba(255,120,120,.14); color: #ffbcbc; margin-left: 6px; white-space: nowrap; }
+
+@media (max-width: 900px) { .sum-grid { grid-template-columns: 1fr 1fr; } .sum-grid .stat-pay { grid-column: 1 / -1; } }
+
+@media (max-width: 700px) {
+    .panel-title .panel-count { display: block; margin: 4px 0 0; }
+}
